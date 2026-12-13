@@ -38,7 +38,7 @@
 
 ## 开放数据集（0.4.0 起）
 
-共 55 个，按分组列出。用 `query.py --dataset <name>` 调用，`--param k=v` 传参。
+共 52 个，按分组列出。用 `query.py --dataset <name>` 调用，`--param k=v` 传参。
 
 ### A 股
 
@@ -62,7 +62,7 @@
 | `cn-gll-data` | 场内 ETF 乖离率完整明细 | — | — |
 | `cn-gll-status` | ETF 乖离率状态数量统计 | — | — |
 | `cn-low-52w` | GGBL 标的 52 周价格区间快照 | — | — |
-| `cn-low-52w-relations` | 52 周低位与相关产品关系 | — | — |
+| `cn-low-52w-relations` | 52 周低位与相关产品关系 | `stock_code` | `stock_code` |
 | `cn-stocks` | A 股标的清单 | — | — |
 | `cn-tech-hardware-latest` | 科技硬件 ETF 最新情绪 | — | — |
 | `cn-tech-hardware-series` | 科技硬件 ETF 贪婪指数序列 | — | `days` |
@@ -78,7 +78,6 @@
 | `hk-mid-term-series` | 港股中期贪婪序列 | — | `days` |
 | `hk-stock-data` | 单只港股行情与指标 | `stock_code` | — |
 | `hk-stock-list` | 港股标的清单 | — | — |
-| `hk-top20` | 港股 TOP20 行情 | — | — |
 
 ### 宏观 / 商品 / 流动性
 
@@ -105,9 +104,7 @@
 | `us-alla-us7-valuation-history` | 美股七姐妹估值历史 | — | `days` |
 | `us-alla-us7-valuations` | 美股七姐妹估值快照 | — | — |
 | `us-korea-semiconductor` | 韩国半导体指数序列 | — | `days` |
-| `us-lc-us7-ranking` | 美股七姐妹综合排名 | — | — |
 | `us-top-volume` | 美股成交额榜 | — | — |
-| `us-top20` | 美股 TOP20 行情 | — | — |
 | `us5-greed-chart` | 单只美股贪婪指数曲线 | `ticker` | `days` |
 | `us5-greed-latest` | 美股五标的贪婪指数最新值 | — | — |
 | `us5-greed-stocks` | 美股五标的清单 | — | — |
@@ -115,3 +112,6 @@
 | `us7-rotation` | 美股七姐妹轮动数据 | — | — |
 | `us7-stocks` | 美股七姐妹价格与分位 | — | — |
 
+
+> 已下线功能（港股/美股 TOP20、七姐妹综合排名）不再开放。
+> `us5-greed-chart` 的 `ticker` 仅支持 DRAM、HOOD、MU、OUST、ARM。

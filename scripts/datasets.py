@@ -116,8 +116,8 @@ DATASET_DEFINITIONS = {
     'cn-low-52w-relations': {
         'title': '52 周低位与相关产品关系',
         'group': 'cn',
-        'params': (),
-        'path_params': (),
+        'params': ('stock_code',),
+        'path_params': ('stock_code',),
     },
     'cn-stocks': {
         'title': 'A 股标的清单',
@@ -175,12 +175,6 @@ DATASET_DEFINITIONS = {
     },
     'hk-stock-list': {
         'title': '港股标的清单',
-        'group': 'hk',
-        'params': (),
-        'path_params': (),
-    },
-    'hk-top20': {
-        'title': '港股 TOP20 行情',
         'group': 'hk',
         'params': (),
         'path_params': (),
@@ -281,20 +275,8 @@ DATASET_DEFINITIONS = {
         'params': ('days',),
         'path_params': (),
     },
-    'us-lc-us7-ranking': {
-        'title': '美股七姐妹综合排名',
-        'group': 'us',
-        'params': (),
-        'path_params': (),
-    },
     'us-top-volume': {
         'title': '美股成交额榜',
-        'group': 'us',
-        'params': (),
-        'path_params': (),
-    },
-    'us-top20': {
-        'title': '美股 TOP20 行情',
         'group': 'us',
         'params': (),
         'path_params': (),
