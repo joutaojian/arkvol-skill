@@ -5,7 +5,7 @@ description: 查询并深度分析 Arkvol A股、港股、美股、基金、ETF�
 
 # Arkvol 市场情绪查询
 
-使用 Arkvol 提供的 9 个 API-key 聚合数据接口获取完整多市场数据、时间序列、标的明细、页面解释和原始页面数据。Arkvol 是覆盖 A 股、港股和美股的金融数据分析服务。
+使用 Arkvol 提供的 9 个页面聚合接口和 55 个细分数据接口获取多市场数据、时间序列、标的明细、页面解释和原始数据。Arkvol 是覆盖 A 股、港股和美股的金融数据分析服务。
 
 ## 准备凭据
 
@@ -58,6 +58,26 @@ python <skill-dir>/scripts/query.py --check-update --json
 - 全球资金流、资金蛋糕、全球轮动、美元美债流动性闸门：`global-capital-flow`
 - 中国国债、30 年期收益率、国债价格温度：`debt`
 - 52 周低位、GGBL 杠杆样本聚合数量：`low-52w-leverage`
+
+### 细分数据接口（推荐优先使用）
+
+页面聚合只有 9 个，覆盖不到个股、单只基金、港股行情、宏观商品等细节。需要这些数据时用 `--catalog` 看清单，再用 `--dataset` 按名取数：
+
+```bash
+python <skill-dir>/scripts/query.py --catalog
+python <skill-dir>/scripts/query.py --dataset cn-gll-data --json
+python <skill-dir>/scripts/query.py --dataset cn-alla-series --param days=365 --json
+python <skill-dir>/scripts/query.py --dataset hk-stock-data --param stock_code=00700 --json
+python <skill-dir>/scripts/query.py --dataset us7-stocks --json
+python <skill-dir>/scripts/query.py --dataset macro-expand-crypto --json
+```
+
+- `--catalog` 列出全部数据集，含分组、必填参数和可选参数。
+- `--param KEY=VALUE` 可重复；只接受该数据集声明过的参数，传错会直接报错而不是被忽略。
+- 返回体里 `data.payload` 是该数据集对应的站内接口原始响应，分析时直接读它的 `data` 字段。
+- 数据集清单可随时用 `--catalog` 现场获取，不要凭记忆猜名字。
+
+完整数据集清单见 `reference.md`。
 
 执行：
 

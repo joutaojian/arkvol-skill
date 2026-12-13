@@ -3,8 +3,10 @@ import json
 import re
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from datasets import DATASET_DEFINITIONS, validate_dataset
 from pages import PAGE_DEFINITIONS, validate_page
 
 
@@ -63,6 +65,42 @@ class ArkvolClient:
             raise ArkvolClientError('view 必须是 summary 或 full')
         payload = self._request_json(f"{PAGE_DEFINITIONS[page_id]['endpoint']}?view={view}")
         update = payload.get('data', {}).get('skill_update') if isinstance(payload.get('data'), dict) else None
+        if isinstance(update, dict) and update.get('update_required') is True:
+            raise ArkvolSkillUpdateRequired(update)
+        return payload
+
+    def list_datasets(self):
+        """取服务端当前开放的数据集目录。"""
+        payload = self._request_json('/api/data/catalog')
+        data = payload.get('data') if isinstance(payload, dict) else None
+        if not isinstance(data, dict):
+            raise ArkvolClientError('数据集目录返回格式错误')
+        update = data.get('skill_update')
+        if isinstance(update, dict) and update.get('update_required') is True:
+            raise ArkvolSkillUpdateRequired(update)
+        return data.get('datasets') or []
+
+    def fetch_dataset(self, name, params=None):
+        """按数据集名取数；返回服务端原始响应体。"""
+        validate_dataset(name)
+        meta = DATASET_DEFINITIONS[name]
+        allowed = set(meta['params']) | set(meta['path_params'])
+        params = {k: v for k, v in (params or {}).items() if v is not None}
+        unknown = sorted(set(params) - allowed)
+        if unknown:
+            raise ArkvolClientError(
+                f"数据集 {name} 不支持参数：{', '.join(unknown)}；"
+                f"可用参数：{', '.join(sorted(allowed)) or '无'}"
+            )
+        if meta['path_params']:
+            missing = [k for k in meta['path_params'] if k not in params]
+            if missing:
+                raise ArkvolClientError(f"数据集 {name} 缺少必需参数：{', '.join(missing)}")
+        query = urlencode(params)
+        path = f'/api/data/dataset/{name}' + (f'?{query}' if query else '')
+        payload = self._request_json(path)
+        data = payload.get('data') if isinstance(payload, dict) else None
+        update = data.get('skill_update') if isinstance(data, dict) else None
         if isinstance(update, dict) and update.get('update_required') is True:
             raise ArkvolSkillUpdateRequired(update)
         return payload

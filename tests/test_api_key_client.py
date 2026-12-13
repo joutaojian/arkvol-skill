@@ -31,6 +31,11 @@ class FakeResponse:
         return b'{"code": 0, "data": {}, "msg": ""}'
 
 
+def _installed_version():
+    from pathlib import Path as _P
+    return (_P(__file__).resolve().parents[1] / 'VERSION').read_text(encoding='utf-8').strip()
+
+
 class ApiKeyClientTests(unittest.TestCase):
     def test_api_key_precedence_and_environment_fallback(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -72,13 +77,13 @@ class ApiKeyClientTests(unittest.TestCase):
                 request, timeout = requests[-1]
                 self.assertEqual(request.full_url, f"https://example.test{definition['endpoint']}?view=full")
                 self.assertEqual(request.get_header('X-api-key'), 'secret-key')
-                self.assertEqual(request.get_header('X-arkvol-skill-version'), '0.3.1')
+                self.assertEqual(request.get_header('X-arkvol-skill-version'), _installed_version())
                 self.assertEqual(timeout, 30)
 
         self.assertEqual(len(requests), 9)
 
     def test_reads_installed_version_file(self):
-        self.assertEqual(installed_skill_version(), '0.3.1')
+        self.assertEqual(installed_skill_version(), _installed_version())
 
     def test_summary_view_can_be_requested_explicitly(self):
         requests = []
