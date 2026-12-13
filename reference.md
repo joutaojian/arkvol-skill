@@ -38,7 +38,7 @@
 
 ## 开放数据集（0.4.0 起）
 
-共 52 个，按分组列出。用 `query.py --dataset <name>` 调用，`--param k=v` 传参。
+共 43 个，按分组列出。用 `query.py --dataset <name>` 调用，`--param k=v` 传参。
 
 ### A 股
 
@@ -50,15 +50,8 @@
 | `cn-etf-leader-preview` | ETF 领涨预览 | — | — |
 | `cn-etf-quote` | 单只 ETF 实时报价 | `code` | — |
 | `cn-etf-quotes` | 场内 ETF 实时报价 | — | — |
-| `cn-fund-detail` | 单只基金的贪婪指数历史 | `fund_code` | `days` |
 | `cn-fund-history` | 单只基金历史净值 | `fund_code` | `days` |
-| `cn-fund-long-backtest` | 长期基金回测结果 | — | — |
-| `cn-fund-long-data` | 长期基金数据 | — | — |
-| `cn-fund-long-tech-funds` | 长期科技基金清单 | — | — |
 | `cn-funds-greed-sectors` | A股基金贪婪指数板块排行与全部基金明细 | — | — |
-| `cn-ggbl-history` | GGBL 全量历史 | — | `days` |
-| `cn-ggbl-list` | GGBL 榜单 | — | — |
-| `cn-ggbl-strategy` | GGBL 实时策略 | — | — |
 | `cn-gll-data` | 场内 ETF 乖离率完整明细 | — | — |
 | `cn-gll-status` | ETF 乖离率状态数量统计 | — | — |
 | `cn-low-52w` | GGBL 标的 52 周价格区间快照 | — | — |
@@ -73,8 +66,6 @@
 
 | 数据集 | 说明 | 必填参数 | 可选参数 |
 | --- | --- | --- | --- |
-| `hk-cx-daily-change` | 港股创新标的日变动 | — | — |
-| `hk-cx-realtime` | 港股创新标的实时价格 | — | — |
 | `hk-mid-term-series` | 港股中期贪婪序列 | — | `days` |
 | `hk-stock-data` | 单只港股行情与指标 | `stock_code` | — |
 | `hk-stock-list` | 港股标的清单 | — | — |
@@ -112,6 +103,5 @@
 | `us7-rotation` | 美股七姐妹轮动数据 | — | — |
 | `us7-stocks` | 美股七姐妹价格与分位 | — | — |
 
-
-> 已下线功能（港股/美股 TOP20、七姐妹综合排名）不再开放。
+> 已下线功能（港股/美股 TOP20、七姐妹综合排名、GGBL 榜单、长期基金研究）不再开放。
 > `us5-greed-chart` 的 `ticker` 仅支持 DRAM、HOOD、MU、OUST、ARM。
