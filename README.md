@@ -24,11 +24,39 @@
 
 [arkvol.com](https://arkvol.com) 是覆盖 A 股、港股和美股的金融数据分析服务，通过市场情绪、贪婪与恐慌指数、板块轮动等指标，帮助用户观察市场状态和趋势。
 
-Arkvol Skill 将 [arkvol.com](https://arkvol.com) 的数据查询与解读能力接入兼容 Agent Skills 的 AI Agent。安装后，可以直接用自然语言查询 A 股与科技板块、港股、基金与 ETF、美股中期趋势、七巨头、全球资金流、中国国债温度和 52 周低位数据。
+Arkvol Skill 将 [arkvol.com](https://arkvol.com) 的数据查询与解读能力接入兼容 Agent Skills 的 AI Agent。安装后可以用自然语言查询 **52 个数据源**：9 个页面级聚合视图，加上 43 个细分数据集（个股行情、单只基金、港股实时行情、商品与宏观、ETF 分钟 K 线等）。
 
 > **合规声明：Arkvol Skill 遵守中国法律法规，不提供具体证券买入/卖出推荐，也不生成股票、基金或 ETF 荐股名单。**
 
 当前源码版本见 [`VERSION`](VERSION)。
+
+## 能查什么
+
+共 **52 个数据源**：9 个页面聚合视图 + 43 个细分数据集。完整清单见 [`reference.md`](reference.md)，也可随时用 `--catalog` 现场拉取。
+
+| 分组 | 数量 | 覆盖内容 |
+| --- | --- | --- |
+| 页面聚合 | 9 | A股箱格贪婪、科技板块、场外基金、ETF 乖离率、美股中期趋势、七巨头轮动、全球资金流、中国国债温度、52 周低位 |
+| A 股细分 | 17 | 宽基/科技/基金贪婪序列、ETF 实时报价与分钟 K 线、52 周低位与产品关系、板块排行、弱势基金 |
+| 美股细分 | 13 | 七姐妹行情/估值/估值历史/贪婪序列/确认信号、黄金坑雷达、US5 贪婪、成交额榜、韩国半导体 |
+| 宏观细分 | 10 | 商品数据与历史、黄金贪婪、流动性系数、全球宏观、A 股行情、加密行情、QQ 回测 |
+| 港股细分 | 3 | 港股标的清单、单只港股行情、港股中期贪婪序列 |
+
+```bash
+# 页面聚合
+python <skill-dir>/scripts/query.py --query "现在 A 股情绪怎么样"
+
+# 细分数据集
+python <skill-dir>/scripts/query.py --catalog
+python <skill-dir>/scripts/query.py --dataset cn-gll-data --json
+python <skill-dir>/scripts/query.py --dataset hk-stock-data --param stock_code=00700 --json
+```
+
+## 使用要求
+
+- **需要 Arkvol Pro 会员**。API Key 在与非 Pro 账号绑定时会被拒绝（403），这是服务端 `_pro_membership_error` 的校验，不是 Skill 本身的限制。
+- 需要能访问 `arkvol.com`。
+- 数据集参数受服务端白名单约束，传错参数会直接报错而不是被静默忽略。
 
 ## API Key Skill 参考实例
 
@@ -101,11 +129,29 @@ Arkvol Skill 以遵守中国法律法规为基本原则。
 
 [arkvol.com](https://arkvol.com) is a financial data analysis service covering mainland China A-shares, Hong Kong stocks, and US stocks. It helps users observe market conditions and trends through market sentiment, fear and greed indexes, sector rotation, and related indicators.
 
-Arkvol Skill brings the data querying and interpretation capabilities of [arkvol.com](https://arkvol.com) to AI agents compatible with the Agent Skills standard. Once installed, users can query A-shares and technology sectors, Hong Kong stocks, funds and ETFs, US medium-term trends, the Magnificent Seven, global capital flows, China government bond temperature, and 52-week-low data using natural language.
+Arkvol Skill brings the data querying and interpretation capabilities of [arkvol.com](https://arkvol.com) to AI agents compatible with the Agent Skills standard. Once installed, agents can query **52 data sources**: 9 page-level aggregates plus 43 focused datasets (single stock quotes, individual funds, Hong Kong market data, commodities, macro series, ETF intraday K-lines).
 
 > **Compliance statement: Arkvol Skill complies with the laws and regulations of China. It does not provide recommendations to buy or sell specific securities and does not generate stock, fund, or ETF recommendation lists.**
 
 See [`VERSION`](VERSION) for the current source version.
+
+## Data Coverage
+
+**52 data sources** in total: 9 page aggregates and 43 focused datasets. See [`reference.md`](reference.md) for the full list, or fetch it at runtime with `--catalog`.
+
+| Group | Count | Coverage |
+| --- | --- | --- |
+| Page aggregates | 9 | A-share grid greed, tech sector, funds, ETF deviation, US mid-term, Magnificent Seven rotation, global capital flow, China bond temperature, 52-week low |
+| A-shares | 17 | Broad-based / tech / fund greed series, ETF quotes and intraday K-lines, 52-week low and related products, sector rankings, weak funds |
+| US | 13 | Magnificent Seven quotes / valuations / history / greed series / confirmations, gold-pit radar, US5 greed, top volume, Korea semiconductor |
+| Macro | 10 | Commodities and history, gold greed, liquidity coefficients, global macro, China equity, crypto, QQ backtest |
+| Hong Kong | 3 | HK instrument list, single HK quote, HK mid-term greed series |
+
+## Requirements
+
+- **Requires an Arkvol Pro membership.** An API key bound to a non-Pro account is rejected with 403 by the server-side `_pro_membership_error` check, not by the Skill itself.
+- Network access to `arkvol.com`.
+- Dataset parameters are constrained by a server-side allowlist; invalid parameters fail loudly instead of being ignored.
 
 ## API Key Skill Reference Implementation
 

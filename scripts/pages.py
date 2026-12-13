@@ -97,7 +97,12 @@ def match_page(query):
         if found:
             matches.append((len(found), max(len(keyword) for keyword in found), page_id, found))
     if not matches:
-        raise ValueError('未识别查询页面，请明确说明 A股、科技、基金、乖离率、美股中期、七巨头、全球资金流、国债或 52 周低位')
+        raise ValueError(
+            '未识别查询页面。若要查页面聚合，请明确说明 A股、科技、基金、乖离率、'
+            '美股中期、七巨头、全球资金流、国债或 52 周低位；'
+            '若要查个股、单只基金、港股行情、商品或宏观等细分数据，'
+            '先用 --catalog 查看数据集清单，再用 --dataset <名称> 取数。'
+        )
     matches.sort(reverse=True)
     _, _, page_id, found = matches[0]
     return _match_result(page_id, f"命中关键词：{', '.join(found)}")
